@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -17,6 +18,7 @@ import {
 } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Visual } from "./visual";
+import { SkillsTagSphere } from "./skills-tag-sphere";
 
 const sections = ["Home", "Work", "Research", "About", "Contact"];
 const links = sections.map((s) => "#" + s.toLowerCase());
@@ -220,17 +222,54 @@ function About() {
         Hi, I’m Nikunj<span>.</span>
       </h1>
       <p className="body-copy">
-        I’m a B.Tech computer science student specialising in AI and machine learning at SRM IST,{" "}
-        {education.campus}. I work across TypeScript frontends, Python APIs and databases.
+        I build full-stack applications and study computer science at {education.institution},{" "}
+        {education.campus}. I specialise in AI and machine learning and graduate in{" "}
+        {education.graduationYear}.
       </p>
+      <button
+        className="tech-jump"
+        onClick={() => {
+          const stack = document.querySelector<HTMLElement>(".tech-stack");
+          stack?.focus({ preventScroll: true });
+          stack?.scrollIntoView({ block: "center" });
+        }}
+      >
+        Explore my 3D tech stack <ArrowDown size={15} />
+      </button>
       <div className="profile-menu" role="group" aria-label="About me">
-        {["What I can build", "Background"].map((title, i) => (
+        {["My story", "What I can build", "Background"].map((title, i) => (
           <button key={title} aria-pressed={i === panel} onClick={() => setPanel(i)}>
             {title}
           </button>
         ))}
       </div>
       {panel === 0 ? (
+        <div className="story">
+          <p>
+            I like following a feature all the way from the screen to the database. In{" "}
+            <a href="#work/freshmart">FreshMart</a>, shoppers can find an ingredient by uploading a
+            photo, even if they don’t know its name. I built that search, the checkout flow and the
+            tools delivery staff use to manage orders.
+          </p>
+          <p>
+            I’m equally curious about what happens while someone waits for a result. My{" "}
+            <a href="#work/ai-benchmarking">AI benchmarking framework</a> compares laptop CPUs and
+            integrated GPUs. It measures how long a model takes to produce its first token and
+            whether it slows down over time.
+          </p>
+          <p>
+            In <a href="#research">robotics research</a>, timing matters in a different way. If a
+            person changes direction while moving an object with a robot, how should the robot
+            respond? I’m the first author of a paper on how robots can use vision, force and voice
+            signals to adapt their movement.
+          </p>
+          <p>
+            I’m looking for an internship where I can take a feature from a prototype to a working
+            product. I can build the React interface, write the Python API and measure how the two
+            perform together.
+          </p>
+        </div>
+      ) : panel === 1 ? (
         <div className="strengths">
           {strengths.map((item) => (
             <a key={item.project} href={"#work/" + item.project}>
@@ -349,7 +388,7 @@ export function Portfolio() {
         <section key={index} className="copy" aria-label={sections[index]} aria-live="polite">
           <View projectId={projectId} />
         </section>
-        <Visual index={index} />
+        {View === About ? <SkillsTagSphere /> : <Visual index={index} />}
       </main>
       <footer>
         <div className="socials">
