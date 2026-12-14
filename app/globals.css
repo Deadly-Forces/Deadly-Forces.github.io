@@ -293,16 +293,16 @@ h1 span {
 .still {
   background: url("./scenes/0.webp") center/contain no-repeat;
 }
-[data-page="1"] .still {
+[data-page="work"] .still {
   background-image: url("./scenes/1.webp");
 }
-[data-page="2"] .still {
+[data-page="research"] .still {
   background-image: url("./scenes/2.webp");
 }
-[data-page="3"] .still {
+[data-page="about"] .still {
   background-image: url("./scenes/3.webp");
 }
-[data-page="4"] .still {
+[data-page="contact"] .still {
   background-image: url("./scenes/4.webp");
 }
 .orb canvas {
@@ -889,11 +889,11 @@ body:has(dialog[open]) {
   .project-actions {
     flex-wrap: wrap;
   }
-  [data-page="0"] .visual {
+  [data-page="home"] .visual {
     height: min(62vw, 26svh);
     margin-bottom: 14px;
   }
-  [data-page="0"] .orb {
+  [data-page="home"] .orb {
     width: min(80vw, 33svh);
   }
   nav {
@@ -911,15 +911,15 @@ body:has(dialog[open]) {
   }
 }
 
-[data-page="3"] .copy {
+[data-page="about"] .copy {
   width: 46%;
   margin-left: 3%;
 }
-[data-page="3"] h1 {
+[data-page="about"] h1 {
   font-size: clamp(44px, 4.7vw, 82px);
   margin-top: 15px;
 }
-[data-page="3"] .body-copy {
+[data-page="about"] .body-copy {
   max-width: 62ch;
   font-size: clamp(15px, 1.1vw, 19px);
   line-height: 1.58;
@@ -1045,15 +1045,15 @@ body:has(dialog[open]) {
   color: #d5dce2;
 }
 @media (min-width: 761px) {
-  [data-page="3"] main {
+  [data-page="about"] main {
     align-items: flex-start;
     padding-block: clamp(28px, 5vh, 66px);
   }
-  [data-page="3"] .tech-stack {
+  [data-page="about"] .tech-stack {
     position: sticky;
     top: 24px;
   }
-  [data-page="3"] .profile-menu {
+  [data-page="about"] .profile-menu {
     gap: clamp(12px, 1.55vw, 25px);
     margin-top: 14px;
   }
@@ -1063,7 +1063,7 @@ body:has(dialog[open]) {
     margin: 0;
     width: 48%;
   }
-  [data-page="3"] .copy {
+  [data-page="about"] .copy {
     width: 48%;
     margin-left: 1%;
   }
@@ -1072,11 +1072,11 @@ body:has(dialog[open]) {
   }
 }
 @media (max-width: 760px) {
-  [data-page="3"] .copy {
+  [data-page="about"] .copy {
     width: 100%;
     margin: 0;
   }
-  [data-page="3"] h1 {
+  [data-page="about"] h1 {
     font-size: clamp(37px, 10vw, 54px);
   }
   .profile-menu {
@@ -1120,12 +1120,12 @@ body:has(dialog[open]) {
     padding: 10px 6px;
     margin-top: 5px;
   }
-  [data-page="3"] .profile-menu {
+  [data-page="about"] .profile-menu {
     margin-top: 3px;
   }
 }
 @media (min-width: 761px) and (max-height: 960px) {
-  [data-page="3"] main {
+  [data-page="about"] main {
     padding-block: 16px;
   }
 }

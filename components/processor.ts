@@ -138,9 +138,13 @@ export function processor() {
   });
   return {
     model,
-    animate(t: number) {
+    animate(t: number, spread: number) {
+      model.scale.setScalar(1 - 0.22 * spread);
       for (const { sign, pieces } of stacks) {
-        const distance = 0.18 * (1 - Math.cos(t * 1.9));
+        const distance = 0.18 * (1 - Math.cos(t * 1.9)) + spread * 1.75;
+        pieces[3].position.y = sign * (0.87 + spread * 0.84);
+        pieces[4].position.y = sign * (1.03 + spread * 0.84);
+        pieces[5].position.y = sign * (1.18 + spread * 0.84);
         pieces[6].position.y = sign * (1.46 + distance);
         pieces[7].position.y = sign * (1.79 + distance);
       }

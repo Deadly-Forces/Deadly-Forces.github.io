@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter/standard.css";
 import "./globals.css";
+import "./services.css";
 
 const title = "Nikunj Kaslikar — Full-stack Developer & AI/ML Engineer";
 const description =

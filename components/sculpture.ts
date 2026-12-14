@@ -185,6 +185,8 @@ export function mountScene(canvas: HTMLCanvasElement, initial: number, ready: ()
     vy = 0,
     lastMove = 0;
   let visible = true;
+  let spread = 0,
+    targetSpread = 0;
 
   function rotate(dx: number, dy: number) {
     axis.set(dy, dx, 0);
@@ -214,7 +216,12 @@ export function mountScene(canvas: HTMLCanvasElement, initial: number, ready: ()
       b + 0.27 * sin(time * 0.74),
       c + 0.13 * sin(time * 0.85),
     );
-    if (current === 0) chip.animate(time);
+    if (current === 0) {
+      spread = motion.matches
+        ? targetSpread
+        : spread + (targetSpread - spread) * (1 - Math.exp(-dt / 145));
+      chip.animate(time, spread);
+    }
     mesh.quaternion.premultiply(drag);
     mesh.position.y = 0.09 * sin(time * 1.6);
     renderer.render(scene, camera);
@@ -285,6 +292,10 @@ export function mountScene(canvas: HTMLCanvasElement, initial: number, ready: ()
   schedule();
 
   return {
+    expand(value: boolean) {
+      targetSpread = value ? 1 : 0;
+      schedule();
+    },
     select(index: number) {
       if (current === index) return;
       current = index;

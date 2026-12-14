@@ -10,10 +10,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Copy,
-  AppWindow,
-  Braces,
-  Cpu,
-  ScanEye,
   Github,
   Linkedin,
   List,
@@ -21,10 +17,11 @@ import {
   X,
 } from "lucide-react";
 import { profile } from "@/data/profile";
+import { Availability, Services, services } from "./services";
 import { Visual } from "./visual";
 import { SkillsTagSphere } from "./skills-tag-sphere";
 
-const sections = ["Home", "Work", "Research", "About", "Contact"];
+const sections = ["Home", "Services", "Work", "Research", "About", "Contact"];
 const links = sections.map((s) => "#" + s.toLowerCase());
 const { contact, projects } = profile;
 const work = projects.filter((p) => !p.paperUrl);
@@ -47,7 +44,7 @@ function Logo() {
 function Home() {
   return (
     <>
-      <p className="status">Available for internships</p>
+      <p className="status">Open to projects & internships</p>
       <h1 className="name">
         Nikunj
         <br />
@@ -56,11 +53,22 @@ function Home() {
       <p className="role">{profile.title}</p>
       <p className="intro">{profile.focus}</p>
       <div className="actions">
-        <a className="button primary" href="#work">
-          View work <ArrowRight />
+        <a className="button primary" href="#services">
+          Explore services <ArrowRight />
         </a>
-        <a className="button" href="#contact">
-          Let’s talk <ArrowUpRight />
+        <a className="button" href="#work">
+          View work <ArrowUpRight />
+        </a>
+      </div>
+      <div className="home-facts">
+        <a href="#work">
+          <strong>{work.length}</strong>Projects
+        </a>
+        <a href="#research">
+          <strong>{projects.filter((p) => p.paperUrl).length}</strong>Published paper
+        </a>
+        <a href="#contact">
+          <strong>24h</strong>Reply window
         </a>
       </div>
     </>
@@ -196,33 +204,6 @@ function Research() {
   );
 }
 
-const services = [
-  {
-    icon: AppWindow,
-    title: "Full-stack web development",
-    description: "I can build your storefront, customer portal or admin dashboard, from sign-in to checkout.",
-    project: "freshmart",
-  },
-  {
-    icon: Braces,
-    title: "APIs and live dashboards",
-    description: "I can connect your data sources and stream updates to a dashboard so your team can track changes as they happen.",
-    project: "ship-tracker",
-  },
-  {
-    icon: Cpu,
-    title: "AI integration and automation",
-    description: "I can add AI search to your app or build a tool that reviews code and suggests fixes.",
-    project: "ai-code-reviewer",
-  },
-  {
-    icon: ScanEye,
-    title: "Computer vision",
-    description: "I can prototype a video analysis tool that tracks movement and flags changes for your team to review.",
-    project: "micro-expression",
-  },
-];
-
 const strengths = [
   {
     name: "Full-stack apps",
@@ -277,9 +258,9 @@ function About() {
       {panel === 0 ? (
         <div className="services">
           <ul>
-            {services.map(({ icon: Icon, title, description, project }) => (
-              <li key={project}>
-                <a href={"#work/" + project}>
+            {services.map(({ icon: Icon, title, description, id }) => (
+              <li key={id}>
+                <a href={"#services/" + id}>
                   <Icon size={21} aria-hidden="true" />
                   <div>
                     <strong>{title}</strong>
@@ -328,7 +309,20 @@ function About() {
   );
 }
 
-function Contact() {
+function Contact({ projectId }: { projectId?: string }) {
+  const service = services.find((s) => s.id === projectId);
+  const draft =
+    "mailto:" +
+    contact.email +
+    "?subject=" +
+    encodeURIComponent(service?.title || "Project enquiry") +
+    "&body=" +
+    encodeURIComponent(
+      "Hi Nikunj,\n\nI’d like to discuss " +
+        (service?.title.toLowerCase() || "a project") +
+        ".\n\nWhat I need help with\n\nWhat I’m using today\n\nMy target date\n\n",
+    );
+
   const [message, setMessage] = useState("");
   useEffect(() => {
     if (!message) return;
@@ -345,11 +339,21 @@ function Contact() {
   }
   return (
     <>
-      <p className="status">Available for internships</p>
+      <p className="status">Open to projects & internships</p>
       <h1>
         Let’s talk<span>.</span>
       </h1>
-      <p className="body-copy">{profile.objective}</p>
+      {service && (
+        <a className="chosen-service" href={"#services/" + service.id}>
+          {service.title} <ArrowUpRight size={16} />
+        </a>
+      )}
+      <p className="body-copy">
+        Tell me what you want to {service ? "achieve" : "build or automate"}, which tools you use
+        and when you need it. I’ll confirm the scope and give you a delivery estimate before we
+        start.
+      </p>
+      <Availability />
       <div className="email">
         <a href={"mailto:" + contact.email}>{contact.email}</a>
         <button aria-label="Copy email address" onClick={copy}>
@@ -361,16 +365,16 @@ function Contact() {
         <a className="button primary" href={booking} {...external}>
           Book a call <ArrowUpRight />
         </a>
-        <a className="button" href={"mailto:" + contact.email}>
-          Email me <Mail />
+        <a className="button" href={draft}>
+          Email a brief <Mail />
         </a>
       </div>
-      <p className="hours">Mon – Fri &nbsp; · &nbsp; 10 AM – 6 PM IST</p>
+      <p className="hours">Also open to full-stack, backend and AI/ML internships.</p>
     </>
   );
 }
 
-const views = [Home, Work, Research, About, Contact];
+const views = [Home, Services, Work, Research, About, Contact];
 
 export function Portfolio() {
   const [index, setIndex] = useState(0);
@@ -379,9 +383,15 @@ export function Portfolio() {
     const readHash = () => {
       const [hash, id] = window.location.hash.toLowerCase().split("/");
       setProjectId(id ?? "");
-      const i = hash === "#gap" ? 3 : hash === "#book" ? 4 : links.indexOf(hash);
+      const i = links.indexOf(hash === "#gap" ? "#about" : hash === "#book" ? "#contact" : hash);
       setIndex(Math.max(i, 0));
-      if (hash !== "#work" || !id || !document.querySelector(".project")) window.scrollTo(0, 0);
+      if (hash === "#services" && id && document.querySelector(".service-page")) {
+        if (matchMedia("(max-width: 760px)").matches)
+          requestAnimationFrame(() =>
+            document.querySelector(".sample")?.scrollIntoView({ block: "nearest" }),
+          );
+      } else if (hash !== "#work" || !id || !document.querySelector(".project"))
+        window.scrollTo(0, 0);
     };
     readHash();
     window.addEventListener("hashchange", readHash);
@@ -392,7 +402,7 @@ export function Portfolio() {
   const next = (index + 1) % sections.length;
 
   return (
-    <div className="portfolio" data-page={index}>
+    <div className="portfolio" data-page={sections[index].toLowerCase()}>
       <div className="sky" aria-hidden="true">
         <div className="grid-lines" />
       </div>
@@ -413,7 +423,11 @@ export function Portfolio() {
         <section key={index} className="copy" aria-label={sections[index]} aria-live="polite">
           <View projectId={projectId} />
         </section>
-        {View === About ? <SkillsTagSphere /> : <Visual index={index} />}
+        {View === About ? (
+          <SkillsTagSphere />
+        ) : View === Services ? null : (
+          <Visual index={Math.max(0, index - 1)} />
+        )}
       </main>
       <footer>
         <div className="socials">

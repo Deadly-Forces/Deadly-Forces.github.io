@@ -64,7 +64,7 @@ export const profile: ProfileData = {
     { subject: "Getting started with GitHub", issuer: "Microsoft", date: "Dec 2024" },
   ],
   focus:
-    "I build web apps with AI search, stream live data to dashboards and test how fast models run on everyday laptops.",
+    "I build web apps and automate the repetitive work behind them, from sorting incoming files to reviewing code.",
   objective:
     "I’m looking for internships in full-stack development, backend engineering and applied AI. I’m also open to research collaborations.",
   snapshot: {
