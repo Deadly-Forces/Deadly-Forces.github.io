@@ -140,9 +140,21 @@ export function ActivityPanel() {
 const answers = [
   [
     "What can Nikunj build?",
-    "Full-stack applications, live dashboards, computer vision tools and workflow automation.",
+    "Full-stack applications, live dashboards, computer vision tools and custom scripts.",
     "#services",
     "hire strengths work developer software service",
+  ],
+  [
+    "What can he automate?",
+    "He can write scripts to sort files, check incoming data and flag records that need a person’s attention. Try the time savings calculator in Services.",
+    "#services/automation",
+    "automation repetitive tasks workflow",
+  ],
+  [
+    "When can I expect delivery?",
+    "Nikunj estimates delivery after agreeing on the scope. He works Monday to Friday, 10 AM–6 PM IST, and replies within 24 hours.",
+    "#contact",
+    "time schedule timeline deadline turnaround availability working hours timezone",
   ],
   [
     "What is his AI experience?",
@@ -219,7 +231,7 @@ export function PortfolioGuide() {
         .sort((a, b) => b.score - a.score)
         .map((hit) => hit.entry)
         .slice(0, 5)
-    : answers.slice(0, 7);
+    : answers.slice(0, 9);
   useEffect(() => {
     function open(e: KeyboardEvent) {
       if (
