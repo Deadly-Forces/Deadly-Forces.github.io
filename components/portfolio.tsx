@@ -1,0 +1,386 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  Github,
+  Linkedin,
+  List,
+  Mail,
+  X,
+} from "lucide-react";
+import { profile } from "@/data/profile";
+import { Visual } from "./visual";
+
+const sections = ["Home", "Work", "Research", "About", "Contact"];
+const links = sections.map((s) => "#" + s.toLowerCase());
+const { contact, projects } = profile;
+const work = projects.filter((p) => !p.paperUrl);
+const paper = projects.find((p) => p.paperUrl)!;
+const cal = process.env.NEXT_PUBLIC_CAL_LINK || profile.bookingUrl;
+const booking = cal.startsWith("http") ? cal : "https://cal.com/" + cal;
+const number = (i: number) => String(i + 1).padStart(2, "0");
+const external = { target: "_blank", rel: "noopener noreferrer" };
+
+function Logo() {
+  return (
+    <a className="brand" href="#home" aria-label="Nikunj Kaslikar home">
+      <svg viewBox="0 0 68 38" width="60" fill="currentColor" aria-hidden="true">
+        <path d="M0 35 8 3h7l12 19 5-19h8l-8 32h-7L13 16 8 35zM37 35l4-16L58 3h10L50 20l11 15H51L42 22l3 2-3 11z" />
+      </svg>
+    </a>
+  );
+}
+
+function Home() {
+  return (
+    <>
+      <p className="status">Available for internships</p>
+      <h1 className="name">
+        Nikunj
+        <br />
+        Kaslikar<span>.</span>
+      </h1>
+      <p className="role">{profile.title}</p>
+      <p className="intro">{profile.focus}</p>
+      <div className="actions">
+        <a className="button primary" href="#work">
+          View work <ArrowRight />
+        </a>
+        <a className="button" href="#contact">
+          Let’s talk <ArrowUpRight />
+        </a>
+      </div>
+    </>
+  );
+}
+
+function Work({ projectId }: { projectId?: string }) {
+  const index = Math.max(
+    0,
+    work.findIndex((p) => p.id === projectId),
+  );
+  const setIndex = (i: number) => {
+    window.location.hash = "work/" + work[i].id;
+  };
+  const dialog = useRef<HTMLDialogElement>(null);
+  const project = work[index];
+  return (
+    <>
+      <div className="work-head">
+        <p className="eyebrow">
+          Work &nbsp; / &nbsp; {number(index)} of {work.length}
+        </p>
+        <button className="all" onClick={() => dialog.current?.showModal()}>
+          <List size={17} /> All projects
+        </button>
+      </div>
+      <div key={index} className="project" aria-live="polite">
+        <h1>{project.name}</h1>
+        <p className="body-copy">{project.oneLiner}</p>
+        <ul className="stack">
+          {project.stack.map((tool) => (
+            <li key={tool}>{tool}</li>
+          ))}
+          {project.status === "In progress" && <li className="project-status">{project.status}</li>}
+        </ul>
+      </div>
+      <div className="actions project-actions">
+        {project.liveUrl && (
+          <a className="button primary" href={project.liveUrl} {...external}>
+            Live demo <ArrowUpRight />
+          </a>
+        )}
+        {project.repoUrl ? (
+          <a
+            className={project.liveUrl ? "button" : "button primary"}
+            href={project.repoUrl}
+            {...external}
+          >
+            {project.liveUrl ? "Code" : "Repository"} <ArrowUpRight />
+          </a>
+        ) : (
+          <a className="button primary" href="#contact">
+            Ask about it <ArrowRight />
+          </a>
+        )}
+        <div className="controls">
+          <button
+            aria-label="Previous project"
+            onClick={() => setIndex((index + work.length - 1) % work.length)}
+          >
+            <ChevronLeft />
+          </button>
+          <button aria-label="Next project" onClick={() => setIndex((index + 1) % work.length)}>
+            <ChevronRight />
+          </button>
+        </div>
+      </div>
+      <dialog
+        ref={dialog}
+        aria-label="All projects"
+        onClick={(e) => {
+          if (e.target === dialog.current) dialog.current.close();
+        }}
+      >
+        <div className="directory">
+          <div className="dialog-title">
+            <h2>All projects</h2>
+            <button aria-label="Close" onClick={() => dialog.current?.close()}>
+              <X />
+            </button>
+          </div>
+          {work.map((item, i) => (
+            <button
+              className="project-link"
+              key={item.id}
+              aria-current={i === index}
+              onClick={() => {
+                setIndex(i);
+                dialog.current?.close();
+              }}
+            >
+              <span>{number(i)}</span>
+              {item.name}
+              <ArrowRight size={17} />
+            </button>
+          ))}
+        </div>
+      </dialog>
+    </>
+  );
+}
+
+function Research() {
+  return (
+    <>
+      <p className="eyebrow">Robotics &nbsp; / &nbsp; First author</p>
+      <h1>
+        Human–robot
+        <br />
+        interaction<span>.</span>
+      </h1>
+      <p className="body-copy">
+        How should a robot respond when a person changes direction mid-task? My co-authors and I
+        combined vision, force and voice signals so a robot could adjust its motion and force in
+        real time.
+      </p>
+      <p className="finding">
+        Our paper reports over <strong>96% interaction accuracy</strong> in the study’s test
+        scenarios.
+      </p>
+      <p className="citation">
+        IJIREEICE &nbsp; · &nbsp; Vol. 13, Issue 10 &nbsp; · &nbsp; Oct 2025
+      </p>
+      <div className="actions">
+        <a className="button primary" href={paper.paperUrl} {...external}>
+          Read PDF <ArrowUpRight />
+        </a>
+        <a className="button" href={paper.liveUrl} {...external}>
+          Publication <ArrowUpRight />
+        </a>
+      </div>
+    </>
+  );
+}
+
+const strengths = [
+  {
+    name: "Full-stack apps",
+    detail: "Build a storefront with AI search, checkout and separate tools for delivery staff.",
+    project: "freshmart",
+  },
+  {
+    name: "Real-time backends",
+    detail: "Combine live feeds into a map that updates as new vessel positions arrive.",
+    project: "ship-tracker",
+  },
+  {
+    name: "Applied machine learning",
+    detail: "Compare CPU and GPU performance to choose a model for a laptop.",
+    project: "ai-benchmarking",
+  },
+];
+
+function About() {
+  const [panel, setPanel] = useState(0);
+  const { education, credentials, languages } = profile;
+  return (
+    <>
+      <p className="eyebrow">
+        B.Tech &nbsp; / &nbsp; {education.startYear} – {education.graduationYear}
+      </p>
+      <h1>
+        Hi, I’m Nikunj<span>.</span>
+      </h1>
+      <p className="body-copy">
+        I’m a B.Tech computer science student specialising in AI and machine learning at SRM IST,{" "}
+        {education.campus}. I work across TypeScript frontends, Python APIs and databases.
+      </p>
+      <div className="profile-menu" role="group" aria-label="About me">
+        {["What I can build", "Background"].map((title, i) => (
+          <button key={title} aria-pressed={i === panel} onClick={() => setPanel(i)}>
+            {title}
+          </button>
+        ))}
+      </div>
+      {panel === 0 ? (
+        <div className="strengths">
+          {strengths.map((item) => (
+            <a key={item.project} href={"#work/" + item.project}>
+              <div>
+                <strong>{item.name}</strong>
+                <p>{item.detail}</p>
+              </div>
+              <ArrowUpRight size={19} />
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div className="credentials">
+          <h2>Course certificates</h2>
+          {credentials.map((c) => (
+            <div key={c.subject}>
+              <strong>{c.subject}</strong>
+              <span>
+                {c.issuer} · {c.date}
+              </span>
+            </div>
+          ))}
+          <h2>Languages</h2>
+          <p>{languages.join(" · ")}</p>
+          <a href={contact.linkedin} {...external}>
+            View LinkedIn <ArrowUpRight size={16} />
+          </a>
+        </div>
+      )}
+    </>
+  );
+}
+
+function Contact() {
+  const [message, setMessage] = useState("");
+  useEffect(() => {
+    if (!message) return;
+    const id = setTimeout(() => setMessage(""), 2400);
+    return () => clearTimeout(id);
+  }, [message]);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setMessage("Email copied");
+    } catch {
+      setMessage("Select the address to copy it manually");
+    }
+  }
+  return (
+    <>
+      <p className="status">Available for internships</p>
+      <h1>
+        Let’s talk<span>.</span>
+      </h1>
+      <p className="body-copy">{profile.objective}</p>
+      <div className="email">
+        <a href={"mailto:" + contact.email}>{contact.email}</a>
+        <button aria-label="Copy email address" onClick={copy}>
+          {message === "Email copied" ? <Check size={17} /> : <Copy size={17} />}
+        </button>
+        <small role="status">{message}</small>
+      </div>
+      <div className="actions">
+        <a className="button primary" href={booking} {...external}>
+          Book a call <ArrowUpRight />
+        </a>
+        <a className="button" href={"mailto:" + contact.email}>
+          Email me <Mail />
+        </a>
+      </div>
+      <p className="hours">Mon – Fri &nbsp; · &nbsp; 10 AM – 6 PM IST</p>
+    </>
+  );
+}
+
+const views = [Home, Work, Research, About, Contact];
+
+export function Portfolio() {
+  const [index, setIndex] = useState(0);
+  const [projectId, setProjectId] = useState("");
+  useEffect(() => {
+    const readHash = () => {
+      const [hash, id] = window.location.hash.toLowerCase().split("/");
+      setProjectId(id ?? "");
+      const i = hash === "#gap" ? 3 : hash === "#book" ? 4 : links.indexOf(hash);
+      setIndex(Math.max(i, 0));
+      if (hash !== "#work" || !id || !document.querySelector(".project")) window.scrollTo(0, 0);
+    };
+    readHash();
+    window.addEventListener("hashchange", readHash);
+    return () => window.removeEventListener("hashchange", readHash);
+  }, []);
+  const View = views[index];
+  const prev = (index + sections.length - 1) % sections.length;
+  const next = (index + 1) % sections.length;
+
+  return (
+    <div className="portfolio" data-page={index}>
+      <div className="sky" aria-hidden="true">
+        <div className="grid-lines" />
+      </div>
+      <header>
+        <Logo />
+        <nav aria-label="Portfolio sections">
+          {sections.map((s, i) => (
+            <a key={s} href={links[i]} aria-current={index === i ? "page" : undefined}>
+              {s}
+            </a>
+          ))}
+        </nav>
+        <a className="resume button" href={contact.resumeUrl} {...external}>
+          Résumé <ArrowUpRight />
+        </a>
+      </header>
+      <main>
+        <section key={index} className="copy" aria-label={sections[index]} aria-live="polite">
+          <View projectId={projectId} />
+        </section>
+        <Visual index={index} />
+      </main>
+      <footer>
+        <div className="socials">
+          <a aria-label="GitHub" href={contact.github} {...external}>
+            <Github />
+          </a>
+          <a aria-label="LinkedIn" href={contact.linkedin} {...external}>
+            <Linkedin />
+          </a>
+          <a aria-label="Email" href={"mailto:" + contact.email}>
+            <Mail />
+          </a>
+        </div>
+        <div className="pages">
+          <div className="count">
+            <span>{number(index)}</span>
+            <div>
+              <i style={{ width: ((index + 1) * 100) / sections.length + "%" }} />
+            </div>
+            {number(sections.length - 1)}
+          </div>
+          <div className="controls">
+            <a href={links[prev]} aria-label={"Previous section, " + sections[prev]}>
+              <ArrowLeft />
+            </a>
+            <a href={links[next]} aria-label={"Next section, " + sections[next]}>
+              <ArrowRight />
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

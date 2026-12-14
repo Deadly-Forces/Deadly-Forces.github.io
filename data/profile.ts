@@ -18,8 +18,11 @@ export interface ProfileData {
     degree: string;
     institution: string;
     campus: string;
+    startYear: number;
     graduationYear: number;
   };
+  languages: string[];
+  credentials: { subject: string; issuer: string; date: string }[];
   focus: string;
   objective: string;
   snapshot: {
@@ -46,15 +49,24 @@ export interface ProfileData {
 
 export const profile: ProfileData = {
   name: "Nikunj Kaslikar",
-  title: "Software & AI/ML Engineer",
+  title: "Full-stack developer & AI/ML engineer",
   education: {
     degree: "B.Tech in Computer Science and Engineering (AI/ML)",
     institution: "SRM Institute of Science and Technology",
     campus: "Vadapalani Campus, Chennai",
+    startYear: 2023,
     graduationYear: 2027,
   },
-  focus: "Full-stack development and AI-integrated applications.",
-  objective: "Looking for software engineering and AI/ML internships.",
+  languages: ["English", "Hindi", "Marathi"],
+  credentials: [
+    { subject: "Deep learning with Python", issuer: "Udemy", date: "Jul 2026" },
+    { subject: "Docker and Kubernetes", issuer: "Udemy", date: "Jan 2026" },
+    { subject: "Getting started with GitHub", issuer: "Microsoft", date: "Dec 2024" },
+  ],
+  focus:
+    "I build web apps with AI search, stream live data to dashboards and test how fast models run on everyday laptops.",
+  objective:
+    "I’m looking for internships in full-stack development, backend engineering and applied AI. I’m also open to research collaborations.",
   snapshot: {
     whatIAm:
       "CSE (AI/ML) student at SRM IST Chennai, graduating 2027. Building robust full-stack applications with integrated, production-ready AI workflows.",
@@ -74,33 +86,75 @@ export const profile: ProfileData = {
       name: "Adaptive Control Strategies for Human-Robot Interaction in Industrial Setting",
       oneLiner:
         "Peer-reviewed research paper published in IJIREEICE detailing an Adaptive Control Strategy (ACS) integrating reinforcement learning, fuzzy logic, and model predictive control (MPC) with multimodal sensory fusion achieving >96% interaction accuracy.",
-      stack: ["Robotics", "Adaptive Control", "Reinforcement Learning", "Fuzzy Logic", "MPC", "IJIREEICE"],
+      stack: [
+        "Robotics",
+        "Adaptive Control",
+        "Reinforcement Learning",
+        "Fuzzy Logic",
+        "MPC",
+        "IJIREEICE",
+      ],
       status: "Research",
       featured: true,
-      paperUrl: "https://ijireeice.com/wp-content/uploads/2025/11/IJIREEICE.2025.131045-adaptive.pdf",
-      liveUrl: "https://ijireeice.com/papers/adaptive-control-strategies-for-human-robot-interaction-in-industrial-setting/",
+      paperUrl:
+        "https://ijireeice.com/wp-content/uploads/2025/11/IJIREEICE.2025.131045-adaptive.pdf",
+      liveUrl:
+        "https://ijireeice.com/papers/adaptive-control-strategies-for-human-robot-interaction-in-industrial-setting/",
       notes: "IJIREEICE Vol. 13, Issue 10 • DOI: 10.17148/IJIREEICE.2025.131045",
     },
     {
       id: "ai-code-reviewer",
       name: "AI Code Reviewer",
       oneLiner:
-        "Automated pull request code review engine analyzing syntax, highlighting anti-patterns, and suggesting performance and security fixes.",
-      stack: ["TypeScript", "AI Automation", "Static Analysis", "GitHub Actions"],
+        "I built a Next.js app that reviews pasted code or uploaded files in 20+ languages. It uses OpenRouter to explain issues, suggest improvements and return a revised version you can copy.",
+      stack: ["Next.js", "TypeScript", "OpenRouter", "Tailwind CSS"],
       status: "Shipped",
       featured: true,
       repoUrl: "https://github.com/Deadly-Forces/Ai-Code-Reviewer",
-      liveUrl: undefined,
+      liveUrl: "https://ai-code-reviewer-seven-rho.vercel.app/",
     },
     {
       id: "ai-benchmarking",
       name: "AI Workload Benchmarking Framework",
       oneLiner:
-        "High-performance inference testing framework evaluating edge machine learning workloads, latency distributions, and runtime throughput.",
-      stack: ["Python", "OpenVINO", "Inference Optimization", "Benchmarking"],
+        "I built a dashboard to compare AI models on laptop CPUs and integrated GPUs. It tracks latency over long runs and measures how quickly TinyLlama produces its first token.",
+      stack: ["Python", "OpenVINO", "Streamlit", "TinyLlama"],
       status: "Shipped",
       featured: true,
       repoUrl: "https://github.com/Deadly-Forces/ai-workload-benchmarking-framework",
+      liveUrl: undefined,
+    },
+    {
+      id: "freshmart",
+      name: "FreshMart",
+      oneLiner:
+        "I built a grocery storefront where shoppers can search by description or photo. Supabase handles accounts and orders, with separate views for customers, admins and delivery staff.",
+      stack: ["Next.js", "TypeScript", "Supabase", "OpenRouter"],
+      status: "Shipped",
+      featured: true,
+      repoUrl: "https://github.com/Deadly-Forces/fresh-mart",
+      liveUrl: undefined,
+    },
+    {
+      id: "micro-expression",
+      name: "Micro-Expression Detection System",
+      oneLiner:
+        "I built a CPU-based video pipeline that tracks 478 facial landmarks. Optical flow locates brief changes between frames before an SVM classifies the movement.",
+      stack: ["Python", "MediaPipe", "OpenCV", "scikit-learn"],
+      status: "Shipped",
+      featured: true,
+      repoUrl: "https://github.com/Deadly-Forces/Micro-Expression-Detection-System",
+      liveUrl: undefined,
+    },
+    {
+      id: "ship-tracker",
+      name: "Ship-Tracker (Maritime Telemetry)",
+      oneLiner:
+        "I combined multiple vessel feeds into one live map. A FastAPI backend streams positions and alerts to React over WebSockets, with PostGIS handling geographic queries.",
+      stack: ["FastAPI", "React", "PostGIS", "Redis", "WebSockets"],
+      status: "Shipped",
+      featured: true,
+      repoUrl: "https://github.com/Deadly-Forces/Ship-Tracker",
       liveUrl: undefined,
     },
     {
@@ -111,7 +165,7 @@ export const profile: ProfileData = {
       stack: ["Full-Stack", "AI Security", "Web Platform", "Verification"],
       status: "In progress",
       featured: true,
-      repoUrl: "https://github.com/Deadly-Forces/careershield",
+
       liveUrl: undefined,
     },
     {
@@ -123,39 +177,6 @@ export const profile: ProfileData = {
       status: "Shipped",
       featured: true,
       repoUrl: "https://github.com/Deadly-Forces/DiskCleaner",
-      liveUrl: undefined,
-    },
-    {
-      id: "freshmart",
-      name: "FreshMart",
-      oneLiner:
-        "Full-stack online grocery platform featuring Supabase backend, role-based access control, product search, and responsive checkout.",
-      stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
-      status: "Shipped",
-      featured: true,
-      repoUrl: "https://github.com/Deadly-Forces/fresh-mart",
-      liveUrl: undefined,
-    },
-    {
-      id: "micro-expression",
-      name: "Micro-Expression Detection System",
-      oneLiner:
-        "Computer vision classification system capturing subtle involuntary facial cues using MediaPipe, optical flow analysis, and SVM classifiers.",
-      stack: ["Python", "MediaPipe", "OpenCV", "Optical Flow", "SVM"],
-      status: "Shipped",
-      featured: true,
-      repoUrl: "https://github.com/Deadly-Forces/Micro-Expression-Detection-System",
-      liveUrl: undefined,
-    },
-    {
-      id: "ship-tracker",
-      name: "Ship-Tracker (Maritime Telemetry)",
-      oneLiner:
-        "Real-time vessel tracking and maritime telemetry dashboard streaming live boat locations, port coordinates, and navigation routes.",
-      stack: ["Python", "WebSockets", "Telemetry", "Data Streaming"],
-      status: "Shipped",
-      featured: true,
-      repoUrl: "https://github.com/Deadly-Forces/Ship-Tracker",
       liveUrl: undefined,
     },
     {
@@ -195,11 +216,12 @@ export const profile: ProfileData = {
       id: "zenith-os-assistant",
       name: "Zenith OS Assistant",
       oneLiner:
-        "Smart operating system assistant for intelligent file categorization and automated browser workflow management built for SVCE Hackathon.",
+        "An SVCE Hackathon project for organizing files and automating browser tasks. The link opens my fork of the project.",
       stack: ["Python", "Automation", "OS Management", "File System"],
       status: "Shipped",
       featured: true,
-      repoUrl: "https://github.com/Deadly-Forces/Zenith-OS-Assistant-Smart-File-and-Browser-Manager",
+      repoUrl:
+        "https://github.com/Deadly-Forces/Zenith-OS-Assistant-Smart-File-and-Browser-Manager",
       liveUrl: undefined,
     },
   ],
@@ -213,8 +235,9 @@ export const profile: ProfileData = {
   bookingUrl: "https://cal.com/nikunj-kaslikar-9kbylp",
   contact: {
     email: "nikunjravikaslikar@gmail.com",
-    resumeUrl: "https://drive.google.com/file/d/12XDUR9mDtAHh9X9t6OjbQOqNmwA5tKdM/view?usp=drive_link",
+    resumeUrl:
+      "https://drive.google.com/file/d/12XDUR9mDtAHh9X9t6OjbQOqNmwA5tKdM/view?usp=drive_link",
     github: "https://github.com/Deadly-Forces",
-    linkedin: "https://www.linkedin.com/in/nikunj-kaslikar-89b51928a",
+    linkedin: "https://www.linkedin.com/in/nikunj-kaslikar",
   },
 };

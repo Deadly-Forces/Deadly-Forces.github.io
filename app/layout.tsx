@@ -1,43 +1,28 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/inter/standard.css";
 import "./globals.css";
 
+const title = "Nikunj Kaslikar — Full-stack Developer & AI/ML Engineer";
+const description =
+  "Nikunj Kaslikar builds full-stack applications, real-time APIs and AI benchmarks. Explore his projects and published robotics research at SRM IST, Chennai.";
+
 export const metadata: Metadata = {
-  title: "Nikunj Kaslikar — Software & AI/ML Engineer",
-  description:
-    "Portfolio of Nikunj Kaslikar. Full-stack development and AI-integrated applications. CSE student (AI/ML) at SRM IST, Chennai.",
-  keywords: [
-    "Nikunj Kaslikar",
-    "AI/ML",
-    "Full-stack Engineer",
-    "Software Engineer",
-    "Next.js",
-    "TypeScript",
-  ],
+  title,
+  description,
   authors: [{ name: "Nikunj Kaslikar" }],
-  openGraph: {
-    title: "Nikunj Kaslikar — Software & AI/ML Engineer",
-    description:
-      "Full-stack development and AI-integrated applications. Explore projects, live voice assistant demo, and availability.",
-    type: "website",
-  },
+  openGraph: { title, description, type: "website" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#090b0e",
   width: "device-width",
   initialScale: 1,
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark bg-black">
-      <body className="bg-black text-[#F5EFEB] antialiased selection:bg-[#E58C36] selection:text-black">
-        {children}
-      </body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }
