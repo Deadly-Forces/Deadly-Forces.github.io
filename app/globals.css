@@ -808,14 +808,18 @@ body:has(dialog[open]) {
 .credentials a {
   color: rgb(var(--accent));
 }
+.services li a:hover strong,
+.services li a:hover svg,
 .strengths a:hover strong {
   color: rgb(var(--accent));
 }
+.services strong,
 .strengths strong,
 .credentials strong {
   font-size: 16px;
   font-weight: 600;
 }
+.services p,
 .strengths p,
 .credentials p,
 .credentials span {
@@ -870,6 +874,7 @@ body:has(dialog[open]) {
   .credentials span {
     text-align: right;
   }
+  .services strong,
   .credentials strong,
   .strengths strong {
     font-size: 15px;
@@ -914,26 +919,42 @@ body:has(dialog[open]) {
   font-size: clamp(44px, 4.7vw, 82px);
   margin-top: 15px;
 }
-[data-page="3"] .body-copy,
-.story {
+[data-page="3"] .body-copy {
   max-width: 62ch;
   font-size: clamp(15px, 1.1vw, 19px);
   line-height: 1.58;
   color: #c4cdd5;
   text-wrap: pretty;
-}
-[data-page="3"] .body-copy {
   margin-top: 14px;
 }
-.story p {
-  margin-top: 15px;
+.services li a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid #ffffff1c;
+  text-align: left;
 }
-.story a {
+.services li svg {
+  color: rgb(var(--accent));
+  margin-top: 2px;
+}
+.services li svg:last-child {
+  align-self: center;
+  color: #aab4bf;
+}
+.service-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 0 6px;
+  font-size: 15px;
+  font-weight: 600;
   color: #ff9858;
-  text-underline-offset: 0.2em;
 }
-.story a:hover {
-  text-decoration: underline;
+.service-contact:hover {
+  color: white;
 }
 .tech-stack {
   width: 45%;
@@ -1064,8 +1085,8 @@ body:has(dialog[open]) {
   .profile-menu button {
     font-size: clamp(12px, 3.6vw, 15px);
   }
-  .story {
-    text-align: left;
+  .services li a {
+    gap: 10px;
   }
   .tech-stack {
     width: 100%;

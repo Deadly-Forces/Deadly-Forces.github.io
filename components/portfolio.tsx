@@ -10,6 +10,10 @@ import {
   ChevronLeft,
   ChevronRight,
   Copy,
+  AppWindow,
+  Braces,
+  Cpu,
+  ScanEye,
   Github,
   Linkedin,
   List,
@@ -192,6 +196,33 @@ function Research() {
   );
 }
 
+const services = [
+  {
+    icon: AppWindow,
+    title: "Full-stack web development",
+    description: "I can build your storefront, customer portal or admin dashboard, from sign-in to checkout.",
+    project: "freshmart",
+  },
+  {
+    icon: Braces,
+    title: "APIs and live dashboards",
+    description: "I can connect your data sources and stream updates to a dashboard so your team can track changes as they happen.",
+    project: "ship-tracker",
+  },
+  {
+    icon: Cpu,
+    title: "AI integration and automation",
+    description: "I can add AI search to your app or build a tool that reviews code and suggests fixes.",
+    project: "ai-code-reviewer",
+  },
+  {
+    icon: ScanEye,
+    title: "Computer vision",
+    description: "I can prototype a video analysis tool that tracks movement and flags changes for your team to review.",
+    project: "micro-expression",
+  },
+];
+
 const strengths = [
   {
     name: "Full-stack apps",
@@ -237,37 +268,31 @@ function About() {
         Explore my 3D tech stack <ArrowDown size={15} />
       </button>
       <div className="profile-menu" role="group" aria-label="About me">
-        {["My story", "What I can build", "Background"].map((title, i) => (
+        {["Services", "What I can build", "Background"].map((title, i) => (
           <button key={title} aria-pressed={i === panel} onClick={() => setPanel(i)}>
             {title}
           </button>
         ))}
       </div>
       {panel === 0 ? (
-        <div className="story">
-          <p>
-            I like following a feature all the way from the screen to the database. In{" "}
-            <a href="#work/freshmart">FreshMart</a>, shoppers can find an ingredient by uploading a
-            photo, even if they don’t know its name. I built that search, the checkout flow and the
-            tools delivery staff use to manage orders.
-          </p>
-          <p>
-            I’m equally curious about what happens while someone waits for a result. My{" "}
-            <a href="#work/ai-benchmarking">AI benchmarking framework</a> compares laptop CPUs and
-            integrated GPUs. It measures how long a model takes to produce its first token and
-            whether it slows down over time.
-          </p>
-          <p>
-            In <a href="#research">robotics research</a>, timing matters in a different way. If a
-            person changes direction while moving an object with a robot, how should the robot
-            respond? I’m the first author of a paper on how robots can use vision, force and voice
-            signals to adapt their movement.
-          </p>
-          <p>
-            I’m looking for an internship where I can take a feature from a prototype to a working
-            product. I can build the React interface, write the Python API and measure how the two
-            perform together.
-          </p>
+        <div className="services">
+          <ul>
+            {services.map(({ icon: Icon, title, description, project }) => (
+              <li key={project}>
+                <a href={"#work/" + project}>
+                  <Icon size={21} aria-hidden="true" />
+                  <div>
+                    <strong>{title}</strong>
+                    <p>{description}</p>
+                  </div>
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a className="service-contact" href="#contact">
+            Discuss your project <ArrowRight size={17} aria-hidden="true" />
+          </a>
         </div>
       ) : panel === 1 ? (
         <div className="strengths">
