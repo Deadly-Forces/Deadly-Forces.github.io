@@ -185,6 +185,15 @@ export function mountScene(canvas: HTMLCanvasElement, initial: number, ready: ()
     vy = 0,
     lastMove = 0;
   let visible = true;
+  let tiltX = 0,
+    tiltY = 0,
+    targetX = 0,
+    targetY = 0;
+  function parallax(e: PointerEvent) {
+    if (e.pointerType !== "mouse" || motion.matches || pointer !== null) return;
+    targetX = (e.clientY / innerHeight - 0.5) * 0.24;
+    targetY = (e.clientX / innerWidth - 0.5) * 0.32;
+  }
   let spread = 0,
     targetSpread = 0;
 
@@ -211,9 +220,12 @@ export function mountScene(canvas: HTMLCanvasElement, initial: number, ready: ()
     }
     previous = now;
     const [a, b, c] = poses[current];
+    const blend = 1 - Math.exp(-dt / 180);
+    tiltX = motion.matches ? 0 : tiltX + (targetX - tiltX) * blend;
+    tiltY = motion.matches ? 0 : tiltY + (targetY - tiltY) * blend;
     mesh.rotation.set(
-      a + 0.16 * sin(time),
-      b + 0.27 * sin(time * 0.74),
+      a + tiltX + 0.16 * sin(time),
+      b + tiltY + 0.27 * sin(time * 0.74),
       c + 0.13 * sin(time * 0.85),
     );
     if (current === 0) {
@@ -282,6 +294,7 @@ export function mountScene(canvas: HTMLCanvasElement, initial: number, ready: ()
     rotate(0.18 * cos((i * Math.PI) / 2), 0.18 * sin((i * Math.PI) / 2));
     schedule();
   }
+  window.addEventListener("pointermove", parallax);
   canvas.addEventListener("pointerdown", down);
   canvas.addEventListener("pointermove", move);
   canvas.addEventListener("lostpointercapture", up);
@@ -314,6 +327,7 @@ export function mountScene(canvas: HTMLCanvasElement, initial: number, ready: ()
       cancelAnimationFrame(frame);
       resize.disconnect();
       visibility.disconnect();
+      window.removeEventListener("pointermove", parallax);
       canvas.removeEventListener("pointerdown", down);
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("lostpointercapture", up);

@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Availability, Services, services } from "./services";
+import { Journey, ActivityPanel, PortfolioGuide } from "./profile-extras";
+import { CasePanel, ProjectStrip, studies } from "./case-studies";
 import { Visual } from "./visual";
 import { SkillsTagSphere } from "./skills-tag-sphere";
 
@@ -53,11 +55,11 @@ function Home() {
       <p className="role">{profile.title}</p>
       <p className="intro">{profile.focus}</p>
       <div className="actions">
-        <a className="button primary" href="#services">
-          Explore services <ArrowRight />
+        <a className="button primary" href="#work">
+          Explore work <ArrowRight />
         </a>
-        <a className="button" href="#work">
-          View work <ArrowUpRight />
+        <a className="button" href="#services">
+          Services <ArrowUpRight />
         </a>
       </div>
       <div className="home-facts">
@@ -85,6 +87,7 @@ function Work({ projectId }: { projectId?: string }) {
   };
   const dialog = useRef<HTMLDialogElement>(null);
   const project = work[index];
+  const study = studies[project.id];
   return (
     <>
       <div className="work-head">
@@ -97,6 +100,7 @@ function Work({ projectId }: { projectId?: string }) {
       </div>
       <div key={index} className="project" aria-live="polite">
         <h1>{project.name}</h1>
+        {study && <p className="challenge">{study.challenge}</p>}
         <p className="body-copy">{project.oneLiner}</p>
         <ul className="stack">
           {project.stack.map((tool) => (
@@ -249,7 +253,7 @@ function About() {
         Explore my 3D tech stack <ArrowDown size={15} />
       </button>
       <div className="profile-menu" role="group" aria-label="About me">
-        {["Services", "What I can build", "Background"].map((title, i) => (
+        {["Services", "What I can build", "Background", "GitHub"].map((title, i) => (
           <button key={title} aria-pressed={i === panel} onClick={() => setPanel(i)}>
             {title}
           </button>
@@ -287,8 +291,11 @@ function About() {
             </a>
           ))}
         </div>
+      ) : panel === 3 ? (
+        <ActivityPanel />
       ) : (
         <div className="credentials">
+          <Journey />
           <h2>Course certificates</h2>
           {credentials.map((c) => (
             <div key={c.subject}>
@@ -398,6 +405,8 @@ export function Portfolio() {
     return () => window.removeEventListener("hashchange", readHash);
   }, []);
   const View = views[index];
+  const activeId = work.find((item) => item.id === projectId)?.id ?? work[0].id;
+  const featured = View === Work && studies[activeId];
   const prev = (index + sections.length - 1) % sections.length;
   const next = (index + 1) % sections.length;
 
@@ -415,15 +424,23 @@ export function Portfolio() {
             </a>
           ))}
         </nav>
-        <a className="resume button" href={contact.resumeUrl} {...external}>
-          Résumé <ArrowUpRight />
-        </a>
+        <div className="header-actions">
+          <PortfolioGuide />
+          <a className="resume button" href={contact.resumeUrl} {...external}>
+            Résumé <ArrowUpRight />
+          </a>
+        </div>
       </header>
-      <main>
+      <main className={featured ? "work-layout" : undefined}>
         <section key={index} className="copy" aria-label={sections[index]} aria-live="polite">
           <View projectId={projectId} />
         </section>
-        {View === About ? (
+        {featured ? (
+          <>
+            <CasePanel key={activeId} id={activeId} />
+            <ProjectStrip id={activeId} />
+          </>
+        ) : View === About ? (
           <SkillsTagSphere />
         ) : View === Services ? null : (
           <Visual index={Math.max(0, index - 1)} />

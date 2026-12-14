@@ -383,6 +383,29 @@ export function Services({ projectId }: { projectId?: string }) {
         </div>
         <Example key={active.id} service={active} />
       </div>
+      <details className="process">
+        <summary>
+          From first call to handoff <span>4 steps</span>
+        </summary>
+        <ol>
+          <li>
+            <strong>Scope</strong>We define the problem, examples and success criteria. I estimate
+            delivery once we agree on scope.
+          </li>
+          <li>
+            <strong>Prototype</strong>I show the main workflow early so you can check it against a
+            real task.
+          </li>
+          <li>
+            <strong>Build & test</strong>I connect your data, test typical inputs and walk through
+            failure cases with you.
+          </li>
+          <li>
+            <strong>Handoff</strong>You get the agreed source files, setup notes and a walkthrough
+            of how to operate the feature.
+          </li>
+        </ol>
+      </details>
       <section className="assurance">
         <div className="assurance-title">
           <h2>

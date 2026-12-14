@@ -1,0 +1,665 @@
+.header-actions,
+.guide-button,
+.guide h2,
+.guide strong,
+.profile-source,
+.journey section a,
+.skill-detail a,
+.case-tabs,
+.case-tabs button,
+.project-strip,
+.project-strip a,
+.architecture > div,
+.process summary,
+.lab-switch,
+.basket-demo div,
+.github-panel > a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.header-actions {
+  gap: 17px;
+}
+.guide-button {
+  color: #c8d3dc;
+  font-size: 13px;
+  padding: 10px 2px;
+}
+.guide-button:hover,
+.guide strong svg,
+.journey section a,
+.profile-source,
+.skill-detail a,
+.process summary span,
+.guide-results a:hover strong {
+  color: #ff9250;
+}
+.guide > div {
+  padding: 16px 24px;
+}
+.guide input {
+  display: block;
+  background: #0c1014;
+  padding: 13px;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #ffffff28;
+}
+.guide-results {
+  height: min(46svh, 480px);
+  margin-top: 13px;
+  overflow: auto;
+}
+.guide-results > a,
+.guide-results > p {
+  display: block;
+  padding: 15px 4px;
+  border-top: 1px solid #ffffff22;
+}
+.guide-results strong {
+  font-weight: 560;
+  justify-content: space-between;
+}
+.guide-results p,
+.github-panel p,
+.journey section p,
+.process li {
+  color: #bac6ce;
+  font-size: 14px;
+  line-height: 1.55;
+  margin-top: 6px;
+}
+.process {
+  margin-top: 30px;
+  border-block: 1px solid #ffffff22;
+  padding-block: 16px;
+}
+.process summary {
+  justify-content: space-between;
+  font-weight: 560;
+  cursor: pointer;
+}
+.process summary::-webkit-details-marker {
+  display: none;
+}
+.process summary span {
+  font-size: 13px;
+}
+.process summary span:after {
+  content: " ＋";
+}
+.process[open] summary span:after {
+  content: " −";
+}
+.process ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin-block: 20px 10px;
+  counter-reset: step;
+}
+.process li {
+  counter-increment: step;
+}
+.process strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 550;
+  color: #fff;
+  margin-bottom: 7px;
+}
+.process strong:before {
+  content: "0" counter(step) "  ";
+  font: 12px monospace;
+  color: #ff924b;
+}
+.process + .assurance {
+  border: 0;
+  padding-top: 0;
+}
+.profile-menu {
+  justify-content: space-between;
+}
+.credentials .journey,
+.credentials .journey div {
+  display: block;
+  border: 0;
+}
+.credentials .journey div {
+  display: flex;
+  gap: 3px;
+  padding: 0;
+}
+.journey button {
+  flex: 1;
+  padding: 8px 2px;
+  font: 14px monospace;
+  color: #aebac5;
+  background: #ffffff06;
+  border-bottom: 2px solid #ffffff19;
+}
+.journey button[aria-pressed="true"] {
+  color: #ff9556;
+  background: #ff812414;
+  border-color: #ff8124;
+}
+.journey section {
+  padding: 18px 0 0;
+}
+.journey section a {
+  margin-top: 8px;
+}
+.github-panel > a {
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 0;
+  border-bottom: 1px solid #ffffff20;
+}
+.github-panel a:hover {
+  color: #ff8b42;
+}
+.github-panel .profile-source {
+  justify-content: flex-start;
+  font-weight: 540;
+  border: 0;
+}
+.github-panel span {
+  overflow-wrap: anywhere;
+}
+.github-panel small {
+  display: block;
+  color: #a4b3c0;
+  margin-top: 5px;
+}
+.github-panel time {
+  font-size: 12px;
+  color: #a7b6c3;
+  white-space: nowrap;
+}
+.tech-stack {
+  position: relative;
+}
+.tech-controls span {
+  white-space: nowrap;
+}
+.tech-list p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.tech-list p button {
+  background: #121a20;
+  border: 1px solid #ffffff17;
+  padding: 5px 9px;
+  font-weight: 460;
+}
+.tech-list p button:hover,
+.tech-list p button[aria-pressed="true"] {
+  border-color: #ff883e;
+  color: #ff9959;
+}
+.skill-detail {
+  position: absolute;
+  z-index: 2;
+  left: 8%;
+  right: 8%;
+  bottom: 52px;
+  background: #10171df7;
+  border: 1px solid #ff8a4577;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 14px 42px #020508aa;
+  animation: arrive 0.23s ease both;
+}
+.skill-detail button {
+  float: right;
+}
+.skill-detail strong {
+  font-size: 22px;
+  font-weight: 580;
+  letter-spacing: -0.02em;
+}
+.skill-detail p {
+  color: #adbbc7;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.skill-detail a {
+  border-top: 1px solid #ffffff1c;
+  padding-block: 8px;
+  font-size: 14px;
+  justify-content: space-between;
+}
+.work-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.91fr) minmax(0, 1.09fr);
+  gap: 30px 6%;
+  align-content: center;
+  width: min(1230px, 86vw);
+}
+.work-layout .copy {
+  width: 100%;
+  margin: 0;
+  max-width: none;
+}
+.work-layout .project {
+  min-height: 0;
+}
+.work-layout .project h1 {
+  font-size: clamp(40px, 4.05vw, 76px);
+  line-height: 1.04;
+  margin-top: 18px;
+}
+.challenge {
+  font-size: clamp(17px, 1.35vw, 23px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: #f1f5f8;
+  margin-top: 17px;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+.work-layout .body-copy {
+  font-size: clamp(15px, 1.07vw, 19px);
+  margin-top: 13px;
+  line-height: 1.52;
+}
+.work-layout .stack {
+  margin-top: 20px;
+}
+.showcase {
+  min-width: 0;
+  animation: arrive 0.55s ease both;
+}
+.case-tabs {
+  margin-bottom: 14px;
+  justify-content: center;
+  gap: 4px;
+}
+.case-tabs button {
+  padding: 10px 15px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #b7c4ce;
+}
+.case-tabs button[aria-pressed="true"] {
+  color: white;
+  background: #303c47;
+}
+.case-tabs button[aria-pressed="true"] svg,
+.project-strip a[aria-current] svg {
+  color: #ff9148;
+}
+.case-display {
+  border-radius: 16px;
+  border: 1px solid #ffffff33;
+  background: radial-gradient(ellipse at 45% 0%, #263542, #0a1015 90%);
+  overflow: hidden;
+  box-shadow:
+    0 28px 64px #0005,
+    0 2px 8px #0004;
+  display: grid;
+  min-height: 315px;
+  aspect-ratio: 1.435;
+}
+.review-shot {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #070710;
+}
+.review-shot > img,
+.full-shot > img {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+.review-shot > img {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.28s;
+}
+.review-shot:hover img {
+  transform: scale(1.025);
+}
+.review-shot svg,
+.full-shot button {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 1;
+  color: white;
+}
+.full-shot {
+  width: min(91vw, 1100px);
+  max-height: 90svh;
+  background: #080910;
+}
+.full-shot > img {
+  max-height: 89svh;
+}
+.full-shot button {
+  padding: 7px;
+  background: #000a;
+  border-radius: 6px;
+}
+.project-strip {
+  grid-column: 1/-1;
+  justify-content: space-between;
+  border-top: 1px solid #ffffff24;
+  gap: 1px;
+  margin-top: 12px;
+}
+.project-strip a {
+  justify-content: center;
+  flex: 1;
+  color: #aab9c3;
+  font-size: 14px;
+  padding: 18px 6px;
+  border-top: 2px solid transparent;
+  font-weight: 520;
+}
+.project-strip a[aria-current] {
+  background: linear-gradient(#ff8d3815, transparent);
+  color: white;
+  border-color: rgb(var(--accent));
+}
+.project-strip a:hover,
+.case-tabs button:hover {
+  color: white;
+  background-color: #ffffff08;
+}
+.case-display > div {
+  align-self: center;
+  padding: clamp(18px, 2.3vw, 38px);
+  min-width: 0;
+}
+.case-display p {
+  font-size: clamp(14px, 1.08vw, 17px);
+  color: #c0cdd7;
+  line-height: 1.55;
+}
+.case-display .lab-caption {
+  font:
+    12px Consolas,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #ff9652;
+}
+.architecture > div {
+  gap: 12px;
+  margin: 9% 0;
+}
+.architecture button {
+  position: relative;
+  flex: 1;
+  background: #1a252e;
+  border: 1px solid #43505d;
+  border-radius: 10px;
+  padding: 18px 6px;
+  font-size: 14px;
+  color: #ced8de;
+}
+.architecture button span {
+  display: block;
+  font: 16px monospace;
+  color: #879eb0;
+  margin-bottom: 10px;
+}
+.architecture button[aria-pressed="true"],
+.architecture button[aria-pressed="true"] span {
+  color: #ff995a;
+  border-color: #ff9148;
+}
+.architecture svg {
+  position: absolute;
+  right: -15px;
+  top: 44%;
+  z-index: 1;
+  color: #ff9245;
+}
+.lab-switch {
+  margin-top: 18px;
+}
+.lab-switch button {
+  padding: 7px 12px;
+  background: #1c2934;
+  border: 1px solid #ffffff24;
+  font-size: 14px;
+  border-radius: 6px;
+}
+.lab-switch button[aria-pressed="true"] {
+  border-color: #ff8e40;
+}
+.experiment h3 {
+  font-size: 20px;
+  font-weight: 580;
+  margin-bottom: 7px;
+}
+.basket-demo {
+  background: linear-gradient(135deg, #122a26, #0c1717);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.basket-demo div {
+  border-bottom: 1px solid #ffffff1e;
+  padding: 3% 0;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.basket-demo div:first-child,
+.basket-demo div:last-child {
+  font-size: 19px;
+  color: #8aefbb;
+  font-weight: 600;
+}
+.basket-demo div:last-child {
+  border: 0;
+}
+.basket-demo b {
+  font-weight: 510;
+}
+.basket-demo span,
+.basket-demo output,
+.basket-demo small {
+  margin-left: auto;
+}
+.basket-demo small,
+.basket-demo span {
+  font-size: 13px;
+  font-weight: 400;
+  color: #aacac2;
+}
+.basket-demo button {
+  border: 1px solid #a4e5cb5e;
+  padding: 7px;
+  border-radius: 7px;
+  color: #8aefbb;
+}
+.basket-demo button:disabled {
+  opacity: 0.35;
+}
+.movement-demo input,
+.voyage-demo input {
+  width: 100%;
+  accent-color: #ff893e;
+}
+.movement-demo p:last-child {
+  margin-top: 12px;
+}
+.voyage-demo svg {
+  margin: 12px 0;
+}
+@media (min-width: 761px) and (max-width: 1230px) {
+  .guide-button {
+    font-size: 0;
+    gap: 0;
+    padding: 8px;
+  }
+  .header-actions {
+    gap: 5px;
+  }
+  .work-layout {
+    gap: 25px 3%;
+    width: 92vw;
+  }
+  .work-layout .project-actions {
+    flex-wrap: wrap;
+  }
+  .project-strip a {
+    font-size: 13px;
+  }
+  .case-display {
+    aspect-ratio: auto;
+    min-height: 300px;
+  }
+  .architecture button {
+    font-size: 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 761px) and (max-width: 820px) {
+  .resume.button {
+    padding: 0 11px;
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .header-actions {
+    gap: 12px;
+  }
+  .guide-button {
+    font-size: 12px;
+  }
+  .guide > div {
+    padding: 12px 16px;
+  }
+  .process ol {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .process summary {
+    font-size: 14px;
+  }
+  .process summary span {
+    font-size: 11px;
+  }
+  .tech-controls span {
+    font-size: 12px;
+  }
+  .tech-list p button {
+    font-size: 12px;
+  }
+  .skill-detail {
+    left: 1%;
+    right: 1%;
+  }
+  .work-layout {
+    display: flex;
+    width: 90vw;
+    max-width: 520px;
+    gap: 24px;
+  }
+  .work-layout .project h1 {
+    font-size: clamp(34px, 9vw, 48px);
+  }
+  .work-layout .project-actions {
+    margin-top: 18px;
+  }
+  .work-layout .body-copy {
+    font-size: 14px;
+  }
+  .challenge {
+    font-size: 16px;
+  }
+  .showcase,
+  .project-strip {
+    width: 100%;
+  }
+  .case-display {
+    aspect-ratio: auto;
+    min-height: 0;
+    border-radius: 10px;
+  }
+  .review-shot {
+    aspect-ratio: 1.435;
+  }
+  .case-tabs button {
+    font-size: 12px;
+    padding: 9px 10px;
+  }
+  .case-display .lab-caption {
+    font-size: 11px;
+  }
+  .architecture button {
+    font-size: 12px;
+    padding: 12px 3px;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .architecture > div {
+    gap: 10px;
+  }
+  .basket-demo div {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .basket-demo span,
+  .basket-demo small {
+    font-size: 11px;
+  }
+  .basket-demo div:first-child,
+  .basket-demo div:last-child {
+    font-size: 16px;
+  }
+  .project-strip {
+    margin: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .project-strip a {
+    flex: 1 1 32%;
+    font-size: 11px;
+    gap: 5px;
+    padding: 11px 3px;
+  }
+  .project-strip svg {
+    width: 14px;
+  }
+  [data-page="about"] .profile-menu {
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .profile-menu button {
+    font-size: clamp(11px, 3.35vw, 14px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .showcase {
+    perspective: 1300px;
+  }
+  .case-display {
+    transform: rotateY(-5deg) rotateX(2deg);
+    transition: transform 0.45s ease;
+  }
+  .case-display:is(:hover, :focus-within) {
+    transform: none;
+  }
+  .orbit {
+    animation: orbit-in 0.95s ease-out both;
+  }
+  @keyframes orbit-in {
+    from {
+      opacity: 0;
+      transform: scale(0.8) rotate(-18deg);
+    }
+  }
+}

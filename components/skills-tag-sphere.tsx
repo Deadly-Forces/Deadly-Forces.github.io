@@ -1,7 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Globe, List, Pause, Play, Rotate3D } from "lucide-react";
+import { ArrowUpRight, Globe, List, Pause, Play, Rotate3D, X } from "lucide-react";
+
+import { profile } from "@/data/profile";
+
+const extraSkills: Record<string, string[]> = {
+  "ship-tracker": ["Python", "REST APIs", "PostgreSQL"],
+  freshmart: ["React", "Tailwind CSS", "PostgreSQL", "DBMS"],
+  "ai-benchmarking": ["AI benchmarking", "Machine learning"],
+  "micro-expression": ["Machine learning"],
+  diskcleaner: ["Bash", "GNU/Linux", "Linux administration", "Shell scripting"],
+  "upgrading-linux": ["GNU/Linux", "Linux administration", "Shell scripting", "Ubuntu"],
+};
 
 const categories = [
   {
@@ -170,7 +181,7 @@ function draw(
     .map((p) => ({ name: p.name, ...project(p.x, p.y, p.z) }))
     .filter((p) => p.z > -0.09)
     .sort((a, b) => b.z - a.z);
-  const occupied: { x: number; y: number; w: number; h: number }[] = [];
+  const occupied: { name: string; x: number; y: number; w: number; h: number }[] = [];
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   for (const p of labels) {
@@ -184,7 +195,7 @@ function draw(
       occupied.some((box) => Math.abs(x - box.x) < w + box.w && Math.abs(p.y - box.y) < h + box.h)
     )
       continue;
-    occupied.push({ x, y: p.y, w, h });
+    occupied.push({ name: p.name, x, y: p.y, w, h });
     ctx.globalAlpha = Math.min(1, Math.max(0, p.z + 0.09) * 3);
     ctx.shadowColor = "#05070a";
     ctx.shadowBlur = 5;
@@ -193,9 +204,16 @@ function draw(
     ctx.shadowBlur = 0;
   }
   ctx.globalAlpha = 1;
+  return occupied;
 }
 
-function GlobeCanvas({ playing }: { playing: boolean }) {
+function GlobeCanvas({
+  playing,
+  onSelect,
+}: {
+  playing: boolean;
+  onSelect: (name: string) => void;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const orientation = useRef({ yaw: -2.9, pitch: 0.92 });
   useEffect(() => {
@@ -203,6 +221,16 @@ function GlobeCanvas({ playing }: { playing: boolean }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const angles = orientation.current;
+    let labels: ReturnType<typeof draw> = [];
+    let travel = 0;
+    function hit(event: PointerEvent) {
+      const bounds = canvas.getBoundingClientRect();
+      return labels.find(
+        (label) =>
+          Math.abs(event.clientX - bounds.left - label.x) < label.w &&
+          Math.abs(event.clientY - bounds.top - label.y) < label.h + 3,
+      );
+    }
     let id = 0,
       previous = 0,
       visible = true,
@@ -224,7 +252,7 @@ function GlobeCanvas({ playing }: { playing: boolean }) {
         angles.yaw += Math.min(50, elapsed) * 0.00014;
       }
       previous = now;
-      draw(ctx!, canvas.clientWidth, canvas.clientHeight, angles.yaw, angles.pitch);
+      labels = draw(ctx!, canvas.clientWidth, canvas.clientHeight, angles.yaw, angles.pitch);
     }
     const resize = new ResizeObserver(() => {
       const ratio = Math.min(devicePixelRatio, 2);
@@ -242,13 +270,19 @@ function GlobeCanvas({ playing }: { playing: boolean }) {
     view.observe(canvas);
     function down(e: PointerEvent) {
       if (e.button !== 0 || !e.isPrimary) return;
+      travel = 0;
       pointer = e.pointerId;
       canvas.setPointerCapture(pointer);
       lastX = e.clientX;
       lastY = e.clientY;
     }
     function move(e: PointerEvent) {
-      if (pointer !== e.pointerId) return;
+      if (pointer !== e.pointerId) {
+        canvas.style.cursor = hit(e) ? "pointer" : "grab";
+        return;
+      }
+      travel += Math.hypot(e.clientX - lastX, e.clientY - lastY);
+      canvas.style.cursor = "grabbing";
       const sensitivity = 3.5 / canvas.clientWidth;
       angles.yaw += (e.clientX - lastX) * sensitivity;
       angles.pitch -= (e.clientY - lastY) * sensitivity;
@@ -258,6 +292,9 @@ function GlobeCanvas({ playing }: { playing: boolean }) {
     }
     function up(e: PointerEvent) {
       if (pointer === e.pointerId) {
+        const target = hit(e);
+        if (e.type === "pointerup" && travel < 6 && target) onSelect(target.name);
+        canvas.style.cursor = "grab";
         pointer = null;
         schedule();
       }
@@ -284,6 +321,7 @@ function GlobeCanvas({ playing }: { playing: boolean }) {
     }
     canvas.addEventListener("pointerdown", down);
     canvas.addEventListener("pointermove", move);
+    canvas.addEventListener("pointerup", up);
     canvas.addEventListener("lostpointercapture", up);
     canvas.addEventListener("keydown", key);
     document.addEventListener("visibilitychange", schedule);
@@ -296,11 +334,12 @@ function GlobeCanvas({ playing }: { playing: boolean }) {
       view.disconnect();
       canvas.removeEventListener("pointerdown", down);
       canvas.removeEventListener("pointermove", move);
+      canvas.removeEventListener("pointerup", up);
       canvas.removeEventListener("lostpointercapture", up);
       canvas.removeEventListener("keydown", key);
       document.removeEventListener("visibilitychange", schedule);
     };
-  }, [playing]);
+  }, [playing, onSelect]);
   return (
     <canvas
       ref={canvasRef}
@@ -311,6 +350,14 @@ function GlobeCanvas({ playing }: { playing: boolean }) {
 }
 
 export function SkillsTagSphere() {
+  const [selected, setSelected] = useState("");
+  const detail = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (selected) detail.current?.scrollIntoView({ block: "nearest" });
+  }, [selected]);
+  const related = profile.projects.filter(
+    (p) => [...p.stack, ...(extraSkills[p.id] ?? [])].includes(selected) && !p.paperUrl,
+  );
   const [list, setList] = useState(false);
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
@@ -327,11 +374,23 @@ export function SkillsTagSphere() {
           Tech stack<span>.</span>
         </h2>
         <div>
-          <button aria-pressed={!list} onClick={() => setList(false)}>
+          <button
+            aria-pressed={!list}
+            onClick={() => {
+              setSelected("");
+              setList(false);
+            }}
+          >
             <Globe size={15} />
             3D
           </button>
-          <button aria-pressed={list} onClick={() => setList(true)}>
+          <button
+            aria-pressed={list}
+            onClick={() => {
+              setSelected("");
+              setList(true);
+            }}
+          >
             <List size={15} />
             List
           </button>
@@ -342,19 +401,34 @@ export function SkillsTagSphere() {
           {categories.map((group) => (
             <section key={group.title}>
               <h3>{group.title}</h3>
-              <p>{group.items.join(" · ")}</p>
+              <p>
+                {group.items.map((item) => (
+                  <button
+                    key={item}
+                    aria-pressed={selected === item}
+                    onClick={() => setSelected(item)}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </p>
             </section>
           ))}
         </div>
       ) : (
         <>
-          <GlobeCanvas playing={playing} />
+          <GlobeCanvas playing={playing && !selected} onSelect={setSelected} />
           <div className="tech-controls">
             <span>
-              <Rotate3D size={17} /> Drag to rotate
+              <Rotate3D size={17} /> Drag or select a skill
             </span>
-            <button onClick={() => setPlaying(!playing)}>
-              {playing ? (
+            <button
+              onClick={() => {
+                setSelected("");
+                setPlaying(!playing || !!selected);
+              }}
+            >
+              {playing && !selected ? (
                 <>
                   <Pause size={14} />
                   Pause
@@ -368,6 +442,28 @@ export function SkillsTagSphere() {
             </button>
           </div>
         </>
+      )}
+      {selected && (
+        <section ref={detail} className="skill-detail" role="region" aria-label="Skill details">
+          <button aria-label="Close skill details" onClick={() => setSelected("")}>
+            <X size={17} />
+          </button>
+          <strong>{selected}</strong>
+          <p>{categories.find((group) => group.items.includes(selected))?.title}</p>
+          {related.length ? (
+            related.map((p) => (
+              <a key={p.id} href={"#work/" + p.id}>
+                {p.name}
+                <ArrowUpRight size={15} />
+              </a>
+            ))
+          ) : (
+            <a href="#contact">
+              Ask me about {selected}
+              <ArrowUpRight size={15} />
+            </a>
+          )}
+        </section>
       )}
     </aside>
   );
